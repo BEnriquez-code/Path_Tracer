@@ -3,6 +3,7 @@
 #include "Camera.h"
 #include "Ray.h"
 #include "Scene.h"
+#include "Sphere.h"
 
 #include <cstdlib>
 
@@ -16,6 +17,25 @@ int main(int argc, char* argv[])
 
     Camera camera = Camera(aspect_ratio);
     Scene scene;
+
+
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 0, 0, -5 },
+        1.0f,
+        glm::vec3{ 1, 0, 0 }
+    ));
+
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{0, 1, -4},
+        1.5f,
+        glm::vec3{0,1, 0}
+    ));
+
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 2, 1, -6 },
+        2.0f,
+        glm::vec3{ 0,0, 1 }
+    ));
 
     Renderer renderer;
 
@@ -50,8 +70,10 @@ int main(int argc, char* argv[])
         framebuffer.Clear();
 
         scene.Render(framebuffer, camera);
+        
 
         // Upload the pixel data to the SDL texture.
+
         framebuffer.Update();
 
         // Display the framebuffer texture.

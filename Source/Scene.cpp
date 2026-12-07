@@ -9,33 +9,41 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera)
     {
         for (int x = 0; x < framebuffer.GetWidth(); x++)
         {
-            // convert pixels to normalized uv coordinates
+            // Convert pixels to normalized UV coordinates.
             float u = (x + 0.5f) / framebuffer.GetWidth();
             float v = 1 - ((y + 0.5f) / framebuffer.GetHeight());
             glm::vec2 uv{ u, v };
 
-            // generate ray from camera through viewport
+            // Generate a ray from the camera through the viewport.
             Ray ray = camera.GetRay(uv);
 
+            // Initialize intersection information.
             HitRecord record;
             bool hit = false;
-            float closest = 1000.0f;
+            float closestT = 1000.0f;
+
+            // Test the ray against each object.
             for (auto& object : m_objects)
             {
-                if (object->Hit(ray, 0, closest, record))
+                if (object->Hit(ray, 0.0f, closestT, record))
                 {
-                    closest = record.t;
+                    closestT = record.t;
                     hit = true;
                 }
             }
 
-            // get color from ray
+            // Determine the pixel color.
             glm::vec3 color = (hit) ? record.color : GetSkyColor(ray);
 
-            // set the framebuffer pixel
+            // Set the framebuffer pixel.
             framebuffer.SetPixel(x, y, color);
         }
     }
+}
+
+void Scene::AddObject(std::unique_ptr<Object> object)
+{
+    m_objects.push_back(std::move(object));
 }
 
 glm::vec3 Scene::GetSkyColor(const Ray& ray) const

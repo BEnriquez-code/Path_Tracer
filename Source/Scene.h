@@ -11,6 +11,7 @@ public:
 	Scene() = default;
 
 	void Render(class Framebuffer& framebuffer, class Camera& camera);
+	void AddObject(std::unique_ptr<Object> object);
 
 private:
 	glm::vec3 GetSkyColor(const Ray& ray) const;
