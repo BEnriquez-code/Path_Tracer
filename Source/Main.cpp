@@ -1,12 +1,21 @@
 #include "Renderer.h"
 #include "Framebuffer.h"
+#include "Camera.h"
+#include "Ray.h"
+#include "Scene.h"
 
 #include <cstdlib>
+
 
 int main(int argc, char* argv[])
 {
     constexpr int WIDTH = 800;
     constexpr int HEIGHT = 600;
+
+    float aspect_ratio = (float)WIDTH / HEIGHT;
+
+    Camera camera = Camera(aspect_ratio);
+    Scene scene;
 
     Renderer renderer;
 
@@ -40,15 +49,7 @@ int main(int argc, char* argv[])
         // Clear the framebuffer to black.
         framebuffer.Clear();
 
-        // Generate randomly positioned white pixels.
-        for (int i = 0; i < 300; i++)
-        {
-            framebuffer.SetPixel(
-                std::rand() % WIDTH,
-                std::rand() % HEIGHT,
-                glm::vec3(1.0f)
-            );
-        }
+        scene.Render(framebuffer, camera);
 
         // Upload the pixel data to the SDL texture.
         framebuffer.Update();
