@@ -4,6 +4,7 @@
 #include "Ray.h"
 #include "Scene.h"
 #include "Sphere.h"
+#include "Plane.h"
 
 #include <cstdlib>
 
@@ -36,6 +37,8 @@ int main(int argc, char* argv[])
         2.0f,
         glm::vec3{ 0,0, 1 }
     ));
+
+    scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0, -1, 0, }, glm::vec3{ 0, 1, 0 }, glm::vec3{ 0, 1, 1 }));
 
     Renderer renderer;
 
