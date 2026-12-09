@@ -16,7 +16,7 @@ int main(int argc, char* argv[])
 
     float aspect_ratio = (float)WIDTH / HEIGHT;
 
-    Camera camera = Camera(aspect_ratio);
+    Camera camera = Camera(60.0f, aspect_ratio);
     Scene scene;
 
 
@@ -24,12 +24,6 @@ int main(int argc, char* argv[])
         glm::vec3{ 0, 0, -5 },
         1.0f,
         glm::vec3{ 1, 0, 0 }
-    ));
-
-    scene.AddObject(std::make_unique<Sphere>(
-        glm::vec3{0, 1, -4},
-        1.5f,
-        glm::vec3{0,1, 0}
     ));
 
     scene.AddObject(std::make_unique<Sphere>(
@@ -49,7 +43,7 @@ int main(int argc, char* argv[])
     }
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
-    scene.Render(framebuffer, camera, 1);
+    scene.Render(framebuffer, camera, 50);
 
     bool quit = false;
 

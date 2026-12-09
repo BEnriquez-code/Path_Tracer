@@ -14,7 +14,7 @@ bool Sphere::Hit(const Ray& ray, float tMin, float tMax, HitRecord& hit) const {
     hit.t = t;
 
     // TODO: Set the hit point using ray.At(t).
-    ray.At(t);
+    hit.point = ray.At(t);
 
     // TODO: Calculate and set the surface normal.
     hit.normal = (hit.point - m_position) / m_radius;
