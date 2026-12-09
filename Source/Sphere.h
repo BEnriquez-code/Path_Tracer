@@ -8,7 +8,7 @@ public:
 		m_radius{ radius }
 	{}
 
-	bool Hit(const class Ray& ray, float tMin, float tMax, struct HitRecord& hit) const override;
+	bool Hit(const struct Ray& ray, float tMin, float tMax, struct HitRecord& hit) const override;
 
 private:
 	float m_radius{ 1 };

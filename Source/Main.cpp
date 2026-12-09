@@ -49,6 +49,7 @@ int main(int argc, char* argv[])
     }
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
+    scene.Render(framebuffer, camera, 1);
 
     bool quit = false;
 
@@ -70,10 +71,7 @@ int main(int argc, char* argv[])
             break;
 
         // Clear the framebuffer to black.
-        framebuffer.Clear();
-
-        scene.Render(framebuffer, camera);
-        
+        //framebuffer.Clear();
 
         // Upload the pixel data to the SDL texture.
 
