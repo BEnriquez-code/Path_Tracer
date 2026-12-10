@@ -83,7 +83,7 @@ glm::vec3 Scene::Trace(const Ray& ray, int depth) {
         if (record.material->Scatter(ray, record, attenuation, scatter))
             return attenuation * Trace(scatter, depth - 1);
 
-        return glm::vec3{ 0.0f, 0.0f, 0.0f };
+        return record.material->GetEmission();
     }
 
     return GetSkyColor(ray);
